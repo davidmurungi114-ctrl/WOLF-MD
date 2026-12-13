@@ -6,7 +6,7 @@ const START_MSG = `🐺 WOLF MD IS ALIVE! ✅
 🟢 150+ Commands - ALL WORKING
 🟢 ONLINE
 Welcome bro! 🙏 AI, song, movie, calc + fun!
-WhatsApp: https://wa.me/256750765838
+WhatsApp: https://wa.me/256753984038
 Type /menu`;
 
 const MENU = `🔥 WOLF MD 🔥
@@ -31,6 +31,13 @@ Owner: WOLF | By: PROFESSOR COOLGUY
 ➤ /afk
 ➤ /online
 ➤ /staff
+➤ /kick
+➤ /ban
+➤ /unban
+➤ /mute
+➤ /unmute
+➤ /promote
+➤ /demote
 
 🤖 AI
 ➤ /ai <text>
@@ -163,6 +170,6 @@ Creator: PROFESSOR COOLGUY
 Owner: WOLF
 Don't panic to be burnt!
 Thanks For Using WOLF MD 🙏
-Owner WhatsApp: https://wa.me/256750765838`;
+Owner WhatsApp: https://wa.me/256753984038`;
 
 module.exports = { MENU, START_MSG };
