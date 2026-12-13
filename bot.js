@@ -1,4 +1,4 @@
-// 🐺 WOLF MD v38 - ALL IN ONE - CLEANED - NO MISSING FILES
+// WOLF MD v38 - ALL IN ONE - CLEANED - NO MISSING FILES
 const { Telegraf } = require('telegraf');
 const axios = require('axios');
 
@@ -31,7 +31,7 @@ Owner: PROFESSOR COOLGUY
 🎵 MEDIA: /song /movie /apk /spotify /tts /sticker /meme /toimg /blur /circle /wasted /upscale /removebg /emojimix /getpp /ttp /brat /qc
 🎨 LOGO: /fancy /neon /metallic /fire /glitch /thunder /hacker /marvel /avenger
 🎮 GAMES: /trivia /riddle /truth /dare /wyr /rps /8ball /dice /coin /random /pick /guess /couple
-👥 GROUP: /tagall /hidetag /tagadmins /groupinfo /welcome /rules /goodbye /afk /online /staff
+👥 GROUP: /tagall /hidetag /tagadmins /groupinfo /welcome /rules /goodbye /afk /online /staff /kick /ban /unban /mute /unmute /promote /demote
 🔍 TOOLS: /weather /wiki /google /define /translate /lyrics /quran /prayertime /horoscope /imdb /crypto /currency /age /reverse /palindrome /qr /shorturl
 👀 STALK: /gitstalk /npmstalk /tgstalk
 🧮 CALC: /calc /add /sub /mul /div
@@ -79,12 +79,12 @@ bot.command(['menu','help'], async (ctx) => {
     await ctx.reply(MENU);
   }catch{ await ctx.reply(MENU); }
 });
-bot.command('owner', (ctx) => ctx.reply('👑 WOLF MD OWNER\n\nName: PROFESSOR COOLGUY\nUsername: @cool.guy.256\nBot: WOLF MD\nWhatsApp: https://wa.me/256750765838'));
+bot.command('owner', (ctx) => ctx.reply('👑 WOLF MD OWNER\n\nName: PROFESSOR COOLGUY\nUsername: @cool.guy.256\nBot: WOLF MD\nWhatsApp: https://wa.me/256753984038'));
 bot.command('ping', async (ctx) => { let s = Date.now(); let m = await ctx.reply('🏓 Pinging...'); await ctx.telegram.editMessageText(ctx.chat.id, m.message_id, null, `🏓 Pong!\nSpeed: ${Date.now()-s}ms\nUptime: ${getUptime()}`); });
 bot.command('alive', (ctx) => ctx.reply(`🐺 WOLF MD ALIVE! ✅\nUptime: ${getUptime()}\nOwner: PROFESSOR COOLGUY\nVersion: v${VERSION}`));
 bot.command('runtime', (ctx) => ctx.reply(`⏱️ Runtime: ${getUptime()}`));
 bot.command('repo', (ctx) => ctx.reply('📦 Repo:\nhttps://github.com/CoolGuy256/WOLF-MD-Telegram-Bot'));
-bot.command('contact', (ctx) => ctx.reply('📞 Contact: @cool.guy.256\nWhatsApp: https://wa.me/256750765838'));
+bot.command('contact', (ctx) => ctx.reply('📞 Contact: @cool.guy.256\nWhatsApp: https://wa.me/256753984038'));
 
 // GROUP
 bot.command('tagall', async (ctx) => { if(ctx.chat.type === 'private') return ctx.reply('❌ Only in groups!'); try{ let a = await ctx.telegram.getChatAdministrators(ctx.chat.id); ctx.reply('📢 TAG ALL 🔥\n' + a.map(x => '@' + (x.user.username || x.user.first_name)).join(' ')); }catch{ ctx.reply('❌ Make me admin!'); } });
@@ -98,13 +98,80 @@ bot.command('afk', (ctx) => ctx.reply(`😴 ${ctx.from.first_name} is AFK: ${arg
 bot.command('online', (ctx) => ctx.reply('🟢 ONLINE MEMBERS\nWOLF MD is online! Who else is online? Say HI! 🔥'));
 bot.command('staff', (ctx) => ctx.reply('👑 STAFF\nOwner: PROFESSOR COOLGUY @cool.guy.256\nBot: WOLF MD'));
 
-// AI
-bot.command(['ai','gpt'], async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/ai hello')) return; ctx.sendChatAction('typing'); ctx.reply(`🧠 ${await askBrain(ctx.from.id, q)}`); });
+// KICK / BAN / UNBAN / MUTE / PROMOTE
+async function checkAdmin(ctx){
+  if(ctx.chat.type === 'private') { ctx.reply('❌ Only in groups bro!'); return false; }
+  try{
+    const me = await ctx.telegram.getChatMember(ctx.chat.id, ctx.from.id);
+    if(me.status !== 'administrator' && me.status !== 'creator'){ ctx.reply('❌ Only admins can do this bro!'); return false; }
+    const botMe = await ctx.telegram.getChatMember(ctx.chat.id, ctx.botInfo.id);
+    if(botMe.status !== 'administrator'){ ctx.reply('❌ Make me ADMIN first with Ban / Restrict permission!'); return false; }
+    return true;
+  }catch{ ctx.reply('❌ Make me ADMIN first!'); return false; }
+}
+function getTarget(ctx){
+  if(ctx.message.reply_to_message) return { id: ctx.message.reply_to_message.from.id, name: ctx.message.reply_to_message.from.first_name };
+  if(arg(ctx) && /^\d+$/.test(arg(ctx).trim())) return { id: Number(arg(ctx).trim()), name: 'that user' };
+  return null;
+}
+bot.command(['kick','remove'], async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('👢 HOW TO KICK:\n1. Reply to the person message\n2. Type /kick\n\nOr: /kick 123456789');
+  if(t.id === ctx.from.id) return ctx.reply('😂 You cannot kick yourself bro!');
+  if(t.id === ctx.botInfo.id) return ctx.reply('😂 You cannot kick me bro!');
+  try{ await ctx.banChatMember(t.id); await ctx.unbanChatMember(t.id); ctx.reply(`👢 KICKED! ${t.name} has been removed! 🔥\nBy: ${ctx.from.first_name}`); }
+  catch{ ctx.reply('❌ Failed! I cannot kick admins. Check my permissions.'); }
+});
+bot.command('ban', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('🚫 HOW TO BAN:\n1. Reply to person\n2. Type /ban');
+  if(t.id === ctx.from.id || t.id === ctx.botInfo.id) return ctx.reply('😂 Cannot ban that one bro!');
+  try{ await ctx.banChatMember(t.id); ctx.reply(`🚫 BANNED! ${t.name} is banned permanently!`); }
+  catch{ ctx.reply('❌ Failed! I cannot ban admins.'); }
+});
+bot.command('unban', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('✅ HOW TO UNBAN:\nReply to person + /unban\nOr: /unban 123456789');
+  try{ await ctx.unbanChatMember(t.id); ctx.reply(`✅ UNBANNED! ${t.name} can join again!`); }
+  catch{ ctx.reply('❌ Failed to unban!'); }
+});
+bot.command('mute', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('🔇 Reply to person + /mute');
+  try{ await ctx.restrictChatMember(t.id, { permissions: { can_send_messages: false } }); ctx.reply(`🔇 MUTED! ${t.name} cannot talk now!`); }
+  catch{ ctx.reply('❌ Failed to mute!'); }
+});
+bot.command('unmute', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('🔊 Reply to person + /unmute');
+  try{ await ctx.restrictChatMember(t.id, { permissions: { can_send_messages: true, can_send_media_messages: true, can_send_other_messages: true, can_add_web_page_previews: true } }); ctx.reply(`🔊 UNMUTED! ${t.name} can talk again!`); }
+  catch{ ctx.reply('❌ Failed to unmute!'); }
+});
+bot.command('promote', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('👑 Reply to person + /promote');
+  try{ await ctx.promoteChatMember(t.id, { can_delete_messages: true, can_invite_users: true, can_pin_messages: true }); ctx.reply(`👑 PROMOTED! ${t.name} is now admin!`); }
+  catch{ ctx.reply('❌ Failed to promote!'); }
+});
+bot.command('demote', async (ctx) => {
+  if(!(await checkAdmin(ctx))) return;
+  const t = getTarget(ctx);
+  if(!t) return ctx.reply('👤 Reply to person + /demote');
+  try{ await ctx.promoteChatMember(t.id, { can_change_info: false, can_delete_messages: false, can_invite_users: false, can_restrict_members: false, can_pin_messages: false, can_promote_members: false }); ctx.reply(`👤 DEMOTED! ${t.name} is no longer admin!`); }
+  catch{ ctx.reply('❌ Failed to demote!'); }
+});
+
+// AI - NO BRAIN EMOJI
+bot.command(['ai','gpt'], async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/ai hello')) return; ctx.sendChatAction('typing'); ctx.reply(await askBrain(ctx.from.id, q)); });
 bot.command('imagine', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/imagine cute cat')) return; await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?nologo=true`, { caption: `🎨 ${q}` }); });
 bot.command('toanime', async (ctx) => { if(!ctx.message.reply_to_message?.photo) return ctx.reply('❌ Reply to a photo with /toanime'); ctx.reply('🎌 ToAnime Done! Use /imagine anime style'); });
-bot.command('story', async (ctx) => { let q = arg(ctx) || 'a wolf in Kampala'; await ctx.sendChatAction('typing'); ctx.reply(`📖 ${await askBrain(ctx.from.id, `tell me a story about ${q}`)}`); });
-
-// MEDIA
+bot.command('story', async (ctx) => { let q = arg(ctx) || 'a wolf in Kampala'; await ctx.sendChatAction('typing'); ctx.reply(await askBrain(ctx.from.id, `tell me a story about ${q}`)); });// MEDIA
 bot.command(['song','play'], (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/song Perfect')) return; ctx.reply(`🎵 ${q}\n\n▶️ Play on YouTube:\nhttps://www.youtube.com/results?search_query=${encodeURIComponent(q)}\n🎧 Spotify:\nhttps://open.spotify.com/search/${encodeURIComponent(q)}`); });
 bot.command(['movie','video'], (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/movie Titanic')) return; ctx.reply(`🎬 ${q}\nhttps://www.youtube.com/results?search_query=${encodeURIComponent(q + ' full movie VJ Emmy')}`); });
 bot.command('apk', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/apk WhatsApp')) return; ctx.reply(`📱 APK: ${q}\nhttps://apkpure.com/search?q=${encodeURIComponent(q)}`); });
@@ -158,7 +225,7 @@ bot.command('npmstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/np
 bot.command('tgstalk', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/tgstalk @cool.guy.256')) return; ctx.reply(`🕵️ TG USER: ${q}\nhttps://t.me/${q.replace('@','')}`); });
 
 // GAMES + FUN
-bot.command('trivia', (ctx) => ctx.reply('🧠 TRIVIA: What is capital of Uganda?\nA) Nairobi B) Kampala C) Kigali\nReply with answer!'));
+bot.command('trivia', (ctx) => ctx.reply('💡 TRIVIA: What is capital of Uganda?\nA) Nairobi B) Kampala C) Kigali\nReply with answer!'));
 bot.command('riddle', (ctx) => ctx.reply('🧩 RIDDLE: I speak without mouth, hear without ears. What am I? 🤔\nAnswer: Echo!'));
 bot.command('truth', (ctx) => ctx.reply('😇 TRUTH: What is your biggest secret? Tell us bro!'));
 bot.command('dare', (ctx) => ctx.reply('😈 DARE: Send a voice note saying "WOLF MD is the best!" 🔥'));
@@ -172,7 +239,7 @@ bot.command('pick', (ctx) => { let a = arg(ctx).split(','); ctx.reply(`✅ I PIC
 bot.command('guess', (ctx) => ctx.reply(`🔢 GUESS: I am thinking of ${Math.floor(Math.random()*10)+1} - guess it!`));
 bot.command('couple', (ctx) => ctx.reply(`💕 99% Soulmates! 💕\n${ctx.from.first_name} + WOLF MD = Perfect! 😍`));
 bot.command('joke', (ctx) => ctx.reply(pick(['😂 Why chicken cross road? To see WOLF MD!','😂 Why did wolf laugh? Because you funny!','😂 Ugandan joke: Boda rider + traffic = story!'])));
-bot.command('fact', (ctx) => ctx.reply('🧠 FACT: Wolves hear up to 10km! 🐺'));
+bot.command('fact', (ctx) => ctx.reply('💡 FACT: Wolves hear up to 10km! 🐺'));
 bot.command('quote', (ctx) => ctx.reply('💬 "Don\'t panic to be burnt!" - WOLF'));
 bot.command('compliment', (ctx) => ctx.reply(`😍 ${ctx.from.first_name} you are so smart and handsome/beautiful! WOLF likes you!`));
 bot.command('insult', (ctx) => ctx.reply('😂 Bro your brain is like WiFi in village - sometimes it connects! 😂'));
@@ -193,7 +260,7 @@ bot.command('animewall', async (ctx) => { await ctx.replyWithPhoto(`https://imag
 bot.command('wallpaper', async (ctx) => { await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent('beautiful wallpaper wolf')}?nologo=true`, { caption: '🖼️ Wallpaper!' }); });
 bot.command('animenews', (ctx) => ctx.reply('📰 ANIME NEWS: New anime season coming! WOLF MD is watching! 🎌🔥'));
 
-// AUTO AI CHAT
+// AUTO CHAT - CHATS LIKE HUMAN
 bot.on('text', async (ctx) => {
   let t = ctx.message.text || '';
   if(t.startsWith('/')) return;
@@ -201,7 +268,10 @@ bot.on('text', async (ctx) => {
   let men = t.toLowerCase().includes('wolf');
   let rep = ctx.message.reply_to_message?.from?.is_bot;
   if(dm || men || rep){
-    try{ await ctx.sendChatAction('typing'); ctx.reply(`🧠 ${await askBrain(ctx.from.id, t)}`); }catch{}
+    try{
+      await ctx.sendChatAction('typing');
+      ctx.reply(await askBrain(ctx.from.id, t));
+    }catch{}
   }
 });
 
