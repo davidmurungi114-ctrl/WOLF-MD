@@ -1,9 +1,10 @@
-// WOLF MD v38 - ALL IN ONE - CLEANED - NO MISSING FILES
+// WOLF MD v38 - ALL IN ONE - FIXED - NO MISSING FILES
 const { Telegraf } = require('telegraf');
 const axios = require('axios');
 
 // ========== CONFIG ==========
-const DP = "https://files.catbox.moe/q48usr.jpg";
+const MENU_IMAGE = "https://files.catbox.moe/zyckgc.jpg";
+const DP = MENU_IMAGE;
 const VERSION = "38.0.0";
 const OWNER_NAME = "PROFESSOR COOLGUY";
 
@@ -23,21 +24,179 @@ function need(ctx, q, example){
 function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 const arg = (ctx) => (ctx.message.text || "").split(' ').slice(1).join(' ');
 
-// ========== MENU ==========
-const MENU = `🐺 WOLF MD v38 - MENU 🔥
-Owner: PROFESSOR COOLGUY
+// ========== MENU - EMMYHENZ BOXED STYLE WITH YOUR PIC ==========
+const MENU = `Hey @user
 
-🤖 AI: /ai /imagine /story
-🎵 MEDIA: /song /movie /apk /spotify /tts /sticker /meme /toimg /blur /circle /wasted /upscale /removebg /emojimix /getpp /ttp /brat /qc
-🎨 LOGO: /fancy /neon /metallic /fire /glitch /thunder /hacker /marvel /avenger
-🎮 GAMES: /trivia /riddle /truth /dare /wyr /rps /8ball /dice /coin /random /pick /guess /couple
-👥 GROUP: /tagall /hidetag /tagadmins /groupinfo /welcome /rules /goodbye /afk /online /staff /kick /ban /unban /mute /unmute /promote /demote
-🔍 TOOLS: /weather /wiki /google /define /translate /lyrics /quran /prayertime /horoscope /imdb /crypto /currency /age /reverse /palindrome /qr /shorturl
-👀 STALK: /gitstalk /npmstalk /tgstalk
-🧮 CALC: /calc /add /sub /mul /div
-⚡ INFO: /ping /alive /runtime /owner /repo /contact
-🎧 AUDIO FX: /deep /bass /blown /slow /fast /nightcore /robot /reverb /echo
-💖 FUN: /joke /fact /quote /compliment /insult /roast /flirt /ship /stupid /shayari /goodnight /loveyou /couplepp /handsome /pretty /waifu /pokemon /animepic /animewall /wallpaper /animenews
+┏━━━━━━━━━━━━━━━━━━┓
+┃  🐺 *WOLF-MD* 🐺  ┃
+┃                    ┃
+┃ Owner: PROFESSOR COOLGUY ┃
+┃ Version: v38.0     ┃
+┃ Commands: 150+     ┃
+┃ Status: ONLINE ✅  ┃
+┗━━━━━━━━━━━━━━━━━━┛
+
+┏━━━ 🤖 *AI* ━━━┓
+┃ > /ai
+┃ > /imagine
+┃ > /story
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🎵 *MEDIA* ━━━┓
+┃ > /song
+┃ > /movie
+┃ > /apk
+┃ > /spotify
+┃ > /tts
+┃ > /sticker
+┃ > /meme
+┃ > /toimg
+┃ > /blur
+┃ > /circle
+┃ > /wasted
+┃ > /upscale
+┃ > /removebg
+┃ > /emojimix
+┃ > /getpp
+┃ > /ttp
+┃ > /brat
+┃ > /qc
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🎨 *LOGO* ━━━┓
+┃ > /fancy
+┃ > /neon
+┃ > /metallic
+┃ > /fire
+┃ > /glitch
+┃ > /thunder
+┃ > /hacker
+┃ > /marvel
+┃ > /avenger
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🎮 *GAMES* ━━━┓
+┃ > /trivia
+┃ > /riddle
+┃ > /truth
+┃ > /dare
+┃ > /wyr
+┃ > /rps
+┃ > /8ball
+┃ > /dice
+┃ > /coin
+┃ > /random
+┃ > /pick
+┃ > /guess
+┃ > /couple
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 👥 *GROUP* ━━━┓
+┃ > /tagall
+┃ > /hidetag
+┃ > /tagadmins
+┃ > /groupinfo
+┃ > /welcome
+┃ > /rules
+┃ > /goodbye
+┃ > /afk
+┃ > /online
+┃ > /staff
+┃ > /kick
+┃ > /ban
+┃ > /unban
+┃ > /mute
+┃ > /unmute
+┃ > /promote
+┃ > /demote
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🛠️ *TOOLS* ━━━┓
+┃ > /weather
+┃ > /wiki
+┃ > /google
+┃ > /define
+┃ > /translate
+┃ > /lyrics
+┃ > /quran
+┃ > /prayertime
+┃ > /horoscope
+┃ > /imdb
+┃ > /crypto
+┃ > /currency
+┃ > /age
+┃ > /reverse
+┃ > /palindrome
+┃ > /qr
+┃ > /shorturl
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 👀 *STALK* ━━━┓
+┃ > /gitstalk
+┃ > /npmstalk
+┃ > /tgstalk
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🧮 *CALC* ━━━┓
+┃ > /calc
+┃ > /add
+┃ > /sub
+┃ > /mul
+┃ > /div
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ ℹ️ *INFO* ━━━┓
+┃ > /ping
+┃ > /alive
+┃ > /runtime
+┃ > /owner
+┃ > /repo
+┃ > /contact
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 🎧 *AUDIO FX* ━━━┓
+┃ > /deep
+┃ > /bass
+┃ > /blown
+┃ > /slow
+┃ > /fast
+┃ > /nightcore
+┃ > /robot
+┃ > /reverb
+┃ > /echo
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ 😂 *FUN* ━━━┓
+┃ > /joke
+┃ > /fact
+┃ > /quote
+┃ > /compliment
+┃ > /insult
+┃ > /roast
+┃ > /flirt
+┃ > /ship
+┃ > /stupid
+┃ > /shayari
+┃ > /goodnight
+┃ > /loveyou
+┃ > /couplepp
+┃ > /handsome
+┃ > /pretty
+┃ > /waifu
+┃ > /pokemon
+┃ > /animepic
+┃ > /animewall
+┃ > /wallpaper
+┃ > /animenews
+┗━━━━━━━━━━━━━━┛
+
+┏━━━ ℹ️ *ABOUT US* ━━━┓
+┃ WOLF MD - Telegram Bot 🔥
+┃ Creator: PROFESSOR COOLGUY
+┃ Owner: PROFESSOR COOLGUY
+┃ Thanks For Using WOLF MD 🙏
+┃ wa.me/256753984038
+┗━━━━━━━━━━━━━━┛
 
 Type /menu again anytime!`;
 
@@ -58,7 +217,7 @@ async function askBrain(userId, userText){
   const prompt = SYSTEM + "\n\n" + h.map(m => `${m.role}: ${m.content}`).join("\n") + "\nassistant:";
   try{
     const r = await axios.get(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`, { timeout: 30000 });
-    let reply = typeof r.data === 'string' ? r.data : [STRIPPED]
+    let reply = typeof r.data === 'string' ? r.data : (r.data?.choices?.[0]?.message?.content || JSON.stringify(r.data));
     reply = reply.slice(0, 3500);
     h.push({ role: 'assistant', content: reply });
     return reply;
@@ -68,16 +227,14 @@ async function askBrain(userId, userText){
 // ========== BOT ==========
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
-// START + MENU
+// START + MENU - FIXED: ONE MESSAGE, PIC + MENU TOGETHER
 bot.command('start', async (ctx) => {
   try{ await ctx.replyWithPhoto(DP, { caption: START_MSG }); }
   catch{ await ctx.reply(START_MSG); }
 });
 bot.command(['menu','help'], async (ctx) => {
-  try{
-    await ctx.replyWithPhoto(DP, { caption: '🔥 WOLF MD 🔥\nOwner: WOLF | By: PROFESSOR COOLGUY' });
-    await ctx.reply(MENU);
-  }catch{ await ctx.reply(MENU); }
+  try{ await ctx.replyWithPhoto(MENU_IMAGE, { caption: MENU }); }
+  catch{ await ctx.reply(MENU); }
 });
 bot.command('owner', (ctx) => ctx.reply('👑 WOLF MD OWNER\n\nName: PROFESSOR COOLGUY\nUsername: @cool.guy.256\nBot: WOLF MD\nWhatsApp: https://wa.me/256753984038'));
 bot.command('ping', async (ctx) => { let s = Date.now(); let m = await ctx.reply('🏓 Pinging...'); await ctx.telegram.editMessageText(ctx.chat.id, m.message_id, null, `🏓 Pong!\nSpeed: ${Date.now()-s}ms\nUptime: ${getUptime()}`); });
@@ -167,11 +324,13 @@ bot.command('demote', async (ctx) => {
   catch{ ctx.reply('❌ Failed to demote!'); }
 });
 
-// AI - NO BRAIN EMOJI
+// AI
 bot.command(['ai','gpt'], async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/ai hello')) return; ctx.sendChatAction('typing'); ctx.reply(await askBrain(ctx.from.id, q)); });
 bot.command('imagine', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/imagine cute cat')) return; await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent(q)}?nologo=true`, { caption: `🎨 ${q}` }); });
 bot.command('toanime', async (ctx) => { if(!ctx.message.reply_to_message?.photo) return ctx.reply('❌ Reply to a photo with /toanime'); ctx.reply('🎌 ToAnime Done! Use /imagine anime style'); });
-bot.command('story', async (ctx) => { let q = arg(ctx) || 'a wolf in Kampala'; await ctx.sendChatAction('typing'); ctx.reply(await askBrain(ctx.from.id, `tell me a story about ${q}`)); });// MEDIA
+bot.command('story', async (ctx) => { let q = arg(ctx) || 'a wolf in Kampala'; await ctx.sendChatAction('typing'); ctx.reply(await askBrain(ctx.from.id, `tell me a story about ${q}`)); });
+
+// MEDIA
 bot.command(['song','play'], (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/song Perfect')) return; ctx.reply(`🎵 ${q}\n\n▶️ Play on YouTube:\nhttps://www.youtube.com/results?search_query=${encodeURIComponent(q)}\n🎧 Spotify:\nhttps://open.spotify.com/search/${encodeURIComponent(q)}`); });
 bot.command(['movie','video'], (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/movie Titanic')) return; ctx.reply(`🎬 ${q}\nhttps://www.youtube.com/results?search_query=${encodeURIComponent(q + ' full movie VJ Emmy')}`); });
 bot.command('apk', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/apk WhatsApp')) return; ctx.reply(`📱 APK: ${q}\nhttps://apkpure.com/search?q=${encodeURIComponent(q)}`); });
@@ -220,61 +379,59 @@ bot.command('mul', (ctx) => { const a = arg(ctx).split(' ').map(Number); if(a.le
 bot.command('div', (ctx) => { const a = arg(ctx).split(' ').map(Number); if(a.length < 2 || a.some(isNaN) || a[1]===0) return ctx.reply('Use: /div 10 2'); ctx.reply(`➗ ${a[0]} / ${a[1]} = ${a[0]/a[1]}`); });
 
 // STALK
-bot.command('gitstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/gitstalk CoolGuy256')) return; try{ let r = await axios.get(`https://api.github.com/users/${q}`); ctx.reply(`🕵️ GITHUB: ${r.data.login}\nName: ${r.data.name || 'N/A'}\nFollowers: ${r.data.followers}\nRepos: ${r.data.public_repos}\nBio: ${r.data.bio || ''}`); }catch{ ctx.reply(`🕵️ GitHub: https://github.com/${q}`); } });
-bot.command('npmstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/npmstalk telegraf')) return; try{ let r = await axios.get(`https://registry.npmjs.org/${q}`); ctx.reply(`📦 NPM: ${r.data.name}\nVersion: ${r.data['dist-tags'].latest}\nDesc: ${r.data.description || ''}`); }catch{ ctx.reply(`📦 NPM: https://npmjs.com/package/${q}`); } });
-bot.command('tgstalk', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/tgstalk @cool.guy.256')) return; ctx.reply(`🕵️ TG USER: ${q}\nhttps://t.me/${q.replace('@','')}`); });
+bot.command('gitstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/gitstalk CoolGuy256')) return; try{ let r = await axios.get(`https://api.github.com/users/${q}`); ctx.reply(`🐙 GITHUB: ${r.data.login}\nName: ${r.data.name || 'N/A'}\nBio: ${r.data.bio || 'N/A'}\nFollowers: ${r.data.followers} | Following: ${r.data.following}\nRepos: ${r.data.public_repos}\nLink: ${r.data.html_url}`); }catch{ ctx.reply('❌ GitHub user not found!'); } });
+bot.command('npmstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/npmstalk telegraf')) return; try{ let r = await axios.get(`https://registry.npmjs.org/${encodeURIComponent(q)}/latest`); ctx.reply(`📦 NPM: ${r.data.name}\nVersion: ${r.data.version}\nDesc: ${r.data.description || 'N/A'}`); }catch{ ctx.reply('❌ NPM package not found!'); } });
+bot.command('tgstalk', async (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/tgstalk username')) return; ctx.reply(`👀 TG STALK: @${q.replace('@','')}\nhttps://t.me/${q.replace('@','')}`); });
 
-// GAMES + FUN
-bot.command('trivia', (ctx) => ctx.reply('💡 TRIVIA: What is capital of Uganda?\nA) Nairobi B) Kampala C) Kigali\nReply with answer!'));
-bot.command('riddle', (ctx) => ctx.reply('🧩 RIDDLE: I speak without mouth, hear without ears. What am I? 🤔\nAnswer: Echo!'));
-bot.command('truth', (ctx) => ctx.reply('😇 TRUTH: What is your biggest secret? Tell us bro!'));
-bot.command('dare', (ctx) => ctx.reply('😈 DARE: Send a voice note saying "WOLF MD is the best!" 🔥'));
+// GAMES
+bot.command('trivia', (ctx) => ctx.reply('🧠 TRIVIA: What is the capital of Uganda?\nA) Nairobi B) Kampala C) Kigali\nReply with answer!'));
+bot.command('riddle', (ctx) => ctx.reply('🧩 RIDDLE: I speak without a mouth and hear without ears. What am I?\nAnswer: Echo 😂'));
+bot.command('truth', (ctx) => ctx.reply(`🤫 TRUTH: ${ctx.from.first_name}, what is your biggest secret? 😂`));
+bot.command('dare', (ctx) => ctx.reply(`😈 DARE: ${ctx.from.first_name}, send a voice note saying "WOLF MD is the best!" 🔥`));
 bot.command('wyr', (ctx) => ctx.reply('🤔 WOULD YOU RATHER:\nBe rich or be famous?'));
-bot.command('rps', (ctx) => ctx.reply(`✂️ ROCK PAPER SCISSORS: I chose ${pick(['Rock','Paper','Scissors'])}! You?`));
-bot.command('8ball', (ctx) => ctx.reply(`🎱 8BALL: ${pick(['Yes! 🔥','No 😅','Maybe bro','100% YES!','Ask again'])}`));
-bot.command('dice', (ctx) => ctx.replyWithDice());
-bot.command('coin', (ctx) => ctx.reply(Math.random() > 0.5 ? '🪙 Heads!' : '🪙 Tails!'));
-bot.command('random', (ctx) => ctx.reply(`🎲 Random: ${Math.floor(Math.random()*100)+1}`));
-bot.command('pick', (ctx) => { let a = arg(ctx).split(','); ctx.reply(`✅ I PICK: ${pick(a.length > 1 ? a : ['Yes','No'])}`); });
-bot.command('guess', (ctx) => ctx.reply(`🔢 GUESS: I am thinking of ${Math.floor(Math.random()*10)+1} - guess it!`));
-bot.command('couple', (ctx) => ctx.reply(`💕 99% Soulmates! 💕\n${ctx.from.first_name} + WOLF MD = Perfect! 😍`));
-bot.command('joke', (ctx) => ctx.reply(pick(['😂 Why chicken cross road? To see WOLF MD!','😂 Why did wolf laugh? Because you funny!','😂 Ugandan joke: Boda rider + traffic = story!'])));
-bot.command('fact', (ctx) => ctx.reply('💡 FACT: Wolves hear up to 10km! 🐺'));
-bot.command('quote', (ctx) => ctx.reply('💬 "Don\'t panic to be burnt!" - WOLF'));
-bot.command('compliment', (ctx) => ctx.reply(`😍 ${ctx.from.first_name} you are so smart and handsome/beautiful! WOLF likes you!`));
-bot.command('insult', (ctx) => ctx.reply('😂 Bro your brain is like WiFi in village - sometimes it connects! 😂'));
-bot.command('roast', (ctx) => ctx.reply('🔥 ROAST: Bro you so slow, even tortoise beat you in race! 😂'));
-bot.command('flirt', (ctx) => ctx.reply('😍 Hey cutie, are you WiFi? Because I am feeling connection! 😍'));
-bot.command('ship', (ctx) => ctx.reply(`🚢 SHIP: ${ctx.from.first_name} ❤️ WOLF MD = 99% Match!`));
-bot.command('stupid', (ctx) => ctx.reply('🤪 You are stupidly funny bro! 😂'));
-bot.command('shayari', (ctx) => ctx.reply('🌹 Shayari: Teri yaad me wolf roye, Kampala ki raat me khoye... 🐺❤️'));
-bot.command('goodnight', (ctx) => ctx.reply(`🌙 Goodnight ${ctx.from.first_name}! Sleep well, WOLF watches over you! 😴🐺`));
-bot.command('loveyou', (ctx) => ctx.reply('❤️ I love you too bro! WOLF loves all members! ❤️'));
-bot.command('couplepp', (ctx) => ctx.reply('💑 Couple PP: You + WOLF = Best Couple PP! Send your photo!'));
-bot.command('handsome', (ctx) => ctx.reply(`😎 ${ctx.from.first_name} you are 99% Handsome! 🔥`));
-bot.command('pretty', (ctx) => ctx.reply(`😍 ${ctx.from.first_name} you are 99% Pretty! ✨`));
-bot.command('waifu', async (ctx) => { await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent('beautiful anime waifu girl')}?nologo=true`, { caption: '💖 Your Waifu!' }); });
-bot.command('pokemon', async (ctx) => { let p = pick(['pikachu','charizard','bulbasaur','mewtwo','gengar']); await ctx.replyWithPhoto(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p==='pikachu'?25:p==='charizard'?6:p==='bulbasaur'?1:p==='mewtwo'?150:94}.png`, { caption: `⚡ POKEMON: ${p.toUpperCase()}!` }); });
-bot.command('animepic', async (ctx) => { await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent('anime girl beautiful')}?nologo=true`, { caption: '🎌 Anime Pic!' }); });
-bot.command('animewall', async (ctx) => { await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent('anime wallpaper landscape')}?nologo=true`, { caption: '🎌 Anime Wallpaper!' }); });
-bot.command('wallpaper', async (ctx) => { await ctx.replyWithPhoto(`https://image.pollinations.ai/prompt/${encodeURIComponent('beautiful wallpaper wolf')}?nologo=true`, { caption: '🖼️ Wallpaper!' }); });
-bot.command('animenews', (ctx) => ctx.reply('📰 ANIME NEWS: New anime season coming! WOLF MD is watching! 🎌🔥'));
+bot.command('rps', (ctx) => { let q = (arg(ctx) || '').toLowerCase(); let botPick = pick(['rock','paper','scissors']); if(!['rock','paper','scissors'].includes(q)) return ctx.reply('Use: /rps rock / paper / scissors'); if(q === botPick) return ctx.reply(`🤝 Draw! We both picked ${botPick}`); let win = (q==='rock'&&botPick==='scissors')||(q==='paper'&&botPick==='rock')||(q==='scissors'&&botPick==='paper'); ctx.reply(win ? `🎉 You WIN! You: ${q} | Me: ${botPick}` : `😂 You LOSE! You: ${q} | Me: ${botPick}`); });
+bot.command('8ball', (ctx) => ctx.reply(`🎱 8BALL: ${pick(['Yes definitely! 🔥','No way bro 😂','Maybe...','Ask again later','100% YES!','Absolutely not!'])}`));
+bot.command('dice', (ctx) => ctx.reply(`🎲 DICE: You rolled ${Math.floor(Math.random()*6)+1}!`));
+bot.command('coin', (ctx) => ctx.reply(`🪙 COIN: ${pick(['Heads','Tails'])}!`));
+bot.command('random', (ctx) => ctx.reply(`🔢 RANDOM: ${Math.floor(Math.random()*100)+1}`));
+bot.command('pick', (ctx) => { let q = arg(ctx); if(!q) return ctx.reply('Use: /pick pizza, burger, chapati'); let opts = q.split(',').map(s=>s.trim()).filter(Boolean); ctx.reply(`✅ I pick: ${pick(opts)}`); });
+bot.command('guess', (ctx) => ctx.reply(`🎯 GUESS: I'm thinking of a number 1-10... Type a number!`));
+bot.command('couple', (ctx) => ctx.reply(`💑 COUPLE MATCH: ${ctx.from.first_name} ❤️ WOLF MD 😂 Perfect match 99%!`));
 
-// AUTO CHAT - CHATS LIKE HUMAN
+// FUN
+bot.command('joke', (ctx) => ctx.reply(`😂 JOKE: ${pick(['Why did the chicken cross the road? To use WOLF MD!','Why is Uganda so hot? Because WOLF MD is on fire! 🔥','What do you call a fake noodle? An Impasta!'])}`));
+bot.command('fact', (ctx) => ctx.reply(`🤯 FACT: ${pick(['Honey never spoils!','Uganda is the Pearl of Africa 🇺🇬','Wolves can hear up to 10km away! 🐺'])}`));
+bot.command('quote', (ctx) => ctx.reply(`💬 QUOTE: "${pick(['Never give up!','Dream big, work hard!','Stay hungry, stay foolish!'])}" - WOLF MD 🐺`));
+bot.command('compliment', (ctx) => ctx.reply(`🥰 ${ctx.from.first_name}, you are so smart and handsome/beautiful! WOLF MD approves! 🔥`));
+bot.command('insult', (ctx) => ctx.reply(`😂 ${ctx.from.first_name}, you are so slow, even a tortoise beats you in a race! 😂 Just joking bro!`));
+bot.command('roast', (ctx) => ctx.reply(`🔥 ROAST: ${ctx.from.first_name}, your phone is so old, it still uses 2G! 😂`));
+bot.command('flirt', (ctx) => ctx.reply(`😍 FLIRT: Are you WiFi? Because I'm feeling the connection! 😂`));
+bot.command('ship', (ctx) => ctx.reply(`💘 SHIP: ${ctx.from.first_name} + WOLF MD = ${Math.floor(Math.random()*40)+60}% MATCH! 🔥`));
+bot.command('stupid', (ctx) => ctx.reply('🤪 STUPID: You are not stupid bro, you are just... special! 😂'));
+bot.command('shayari', (ctx) => ctx.reply('❤️ SHAYARI: Teri yaad mein dil tadap raha hai, WOLF MD ke bina sab adhura lag raha hai! 🐺'));
+bot.command('goodnight', (ctx) => ctx.reply(`🌙 GOODNIGHT ${ctx.from.first_name}! Sleep well, dream of WOLF MD! 🐺💤`));
+bot.command('loveyou', (ctx) => ctx.reply(`❤️ I love you too ${ctx.from.first_name}! 🐺❤️`));
+bot.command('couplepp', (ctx) => ctx.reply('💑 COUPLE PP: Send me 2 photos, I will make couple PP!'));
+bot.command('handsome', (ctx) => ctx.reply(`😎 ${ctx.from.first_name} is ${Math.floor(Math.random()*40)+60}% HANDSOME! 🔥`));
+bot.command('pretty', (ctx) => ctx.reply(`💖 ${ctx.from.first_name} is ${Math.floor(Math.random()*40)+60}% PRETTY! ✨`));
+bot.command('waifu', async (ctx) => { try{ await ctx.replyWithPhoto(`https://api.waifu.pics/sfw/waifu`, { caption: '💖 Your Waifu!' }); }catch{ ctx.reply('💖 Waifu: You are my waifu bro! 😂'); } });
+
+// ANIME
+bot.command('pokemon', async (ctx) => { try{ let id = Math.floor(Math.random()*1000)+1; let r = await axios.get(`https://pokeapi.co/api/v2/pokemon/${id}`); ctx.replyWithPhoto(r.data.sprites.front_default, { caption: `⚡ POKEMON: ${r.data.name.toUpperCase()}!` }); }catch{ ctx.reply('⚡ Pokemon: Pikachu!'); } });
+bot.command('animepic', async (ctx) => { await ctx.replyWithPhoto(`https://api.waifu.pics/sfw/neko`, { caption: '🌸 Anime Pic!' }); });
+bot.command('animewall', async (ctx) => { await ctx.replyWithPhoto(`https://api.waifu.pics/sfw/waifu`, { caption: '🌸 Anime Wallpaper!' }); });
+bot.command('wallpaper', async (ctx) => { await ctx.replyWithPhoto(`https://picsum.photos/800/600`, { caption: '🖼️ Wallpaper!' }); });
+bot.command('animenews', (ctx) => ctx.reply('📰 ANIME NEWS: New season of One Piece is coming! Stay tuned! 🔥'));
+
+// AUTO REPLY
 bot.on('text', async (ctx) => {
-  let t = ctx.message.text || '';
-  if(t.startsWith('/')) return;
-  let dm = ctx.chat.type === 'private';
-  let men = t.toLowerCase().includes('wolf');
-  let rep = ctx.message.reply_to_message?.from?.is_bot;
-  if(dm || men || rep){
-    try{
-      await ctx.sendChatAction('typing');
-      ctx.reply(await askBrain(ctx.from.id, t));
-    }catch{}
-  }
+  const txt = ctx.message.text || '';
+  if(txt.startsWith('/')) return;
+  ctx.sendChatAction('typing');
+  ctx.reply(await askBrain(ctx.from.id, txt));
 });
 
-bot.launch().then(() => console.log('🐺 WOLF MD v38 ONLINE!'));
+// LAUNCH
+bot.launch().then(() => console.log('🐺 WOLF MD v38 ONLINE!')).catch(e => console.log('❌ BOT ERROR:', e.message));
 process.once('SIGINT', () => bot.stop('SIGINT'));
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
