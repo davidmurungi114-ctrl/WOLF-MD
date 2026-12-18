@@ -1,6 +1,6 @@
-// 🧮 WOLF MD - CALC - ALL IN ONE FILE! v38
+// 🧮 WOLF MD - CALC - FIXED - SAVE AS calc.js
 function getArg(ctx){
-  return ctx.message.text.split(' ').slice(1).join(' ');
+  return (ctx.message.text || "").split(' ').slice(1).join(' ').trim();
 }
 
 function replyCalc(ctx, title, result){
@@ -8,7 +8,9 @@ function replyCalc(ctx, title, result){
 }
 
 function needNums(ctx, example){
-  let a = getArg(ctx).split(/[\s,]+/).map(Number);
+  let text = getArg(ctx);
+  if(!text) { ctx.reply(`❌ Give numbers! Example: ${example}`); return null; }
+  let a = text.split(/[\s,]+/).map(Number);
   if(a.length === 0 || a.some(isNaN)){
     ctx.reply(`❌ Give numbers! Example: ${example}`);
     return null;
@@ -31,6 +33,8 @@ function doCalc(ctx, expr){
 ➤ /log /log2 /ln /exp`);
   }
   try{
+    // Only allow safe characters
+    if(!/^[0-9+\-*/().,\s^%a-z]+$/i.test(e)) throw new Error('bad');
     let c = e.toLowerCase()
       .replace(/×/g,'*').replace(/÷/g,'/')
       .replace(/\^/g,'**')
@@ -42,11 +46,12 @@ function doCalc(ctx, expr){
       .replace(/asin\(/g,'Math.asin(')
       .replace(/acos\(/g,'Math.acos(')
       .replace(/atan\(/g,'Math.atan(')
+      .replace(/log2\(/g,'Math.log2(')
       .replace(/log\(/g,'Math.log10(')
       .replace(/ln\(/g,'Math.log(')
       .replace(/pi/g,'Math.PI');
-    let res = eval(c);
-    if(res === undefined || isNaN(res)) throw new Error('bad');
+    let res = Function('return ' + c)();
+    if(res === undefined || (typeof res === 'number' && isNaN(res))) throw new Error('bad');
     return replyCalc(ctx, e, res);
   }catch{
     return ctx.reply('❌ Wrong math! Example: /calc 2+2');
@@ -58,9 +63,9 @@ function registerCalc(bot){
 
   const multi = {
     add: (a) => a.reduce((x,y) => x+y, 0),
-    sub: (a) => a.reduce((x,y) => x-y),
+    sub: (a) => a.slice(1).reduce((x,y) => x-y, a[0]),
     mul: (a) => a.reduce((x,y) => x*y, 1),
-    div: (a) => a.reduce((x,y) => x/y),
+    div: (a) => a.slice(1).reduce((x,y) => x/y, a[0]),
     avg: (a) => a.reduce((x,y) => x+y, 0) / a.length,
     min: (a) => Math.min(...a),
     max: (a) => Math.max(...a)
@@ -75,19 +80,20 @@ function registerCalc(bot){
 
   bot.command('mod', (ctx) => {
     let a = needNums(ctx, '/mod 10 3'); if(!a) return;
+    if(a[1] === 0) return ctx.reply('❌ Cannot divide by 0!');
     return replyCalc(ctx, `${a[0]} % ${a[1]}`, a[0] % a[1]);
   });
 
   bot.command('gcd', (ctx) => {
     let a = needNums(ctx, '/gcd 12 18'); if(!a) return;
-    let g = (x,y) => y ? g(y, x % y) : x;
+    let g = (x,y) => y ? g(y, x % y) : Math.abs(x);
     return replyCalc(ctx, `GCD(${a[0]}, ${a[1]})`, g(a[0], a[1]));
   });
 
   bot.command('lcm', (ctx) => {
     let a = needNums(ctx, '/lcm 4 6'); if(!a) return;
-    let g = (x,y) => y ? g(y, x % y) : x;
-    return replyCalc(ctx, `LCM(${a[0]}, ${a[1]})`, a[0] * a[1] / g(a[0], a[1]));
+    let g = (x,y) => y ? g(y, x % y) : Math.abs(x);
+    return replyCalc(ctx, `LCM(${a[0]}, ${a[1]})`, Math.abs(a[0] * a[1]) / g(a[0], a[1]));
   });
 
   bot.command('pow', (ctx) => {
@@ -107,12 +113,13 @@ function registerCalc(bot){
     sin: Math.sin, cos: Math.cos, tan: Math.tan,
     asin: Math.asin, acos: Math.acos, atan: Math.atan,
     log: Math.log10, ln: Math.log, log2: Math.log2, exp: Math.exp,
-    factorial: (n) => { let f = 1; for(let i = 2; i <= n; i++) f *= i; return f; }
+    factorial: (n) => { if(n < 0) return NaN; if(n === 0) return 1; let f = 1; for(let i = 2; i <= n; i++) f *= i; return f; }
   };
   for(let name in single){
     bot.command(name, (ctx) => {
       let n = Number(getArg(ctx));
-      if(isNaN(n)) return ctx.reply(`❌ Example: /${name} 16`);
+      if(getArg(ctx) === '' || isNaN(n)) return ctx.reply(`❌ Example: /${name} 16`);
+      if(name === 'factorial' && (n < 0 || !Number.isInteger(n))) return ctx.reply('❌ Factorial needs 0 or positive whole number! Example: /factorial 5');
       let label = name === 'square' ? `${n}²` : name === 'cube' ? `${n}³` : name === 'factorial' ? `${n}!` : `${name}(${n})`;
       return replyCalc(ctx, label, single[name](n));
     });
