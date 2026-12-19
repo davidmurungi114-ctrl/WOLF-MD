@@ -186,10 +186,15 @@ Type /menu`;
 
 // SENDS PIC + MENU TOGETHER - LIKE IN VIDEO
 async function sendMenu(sock, chatId, msg) {
-  await sock.sendMessage(chatId, {
-    image: { url: MENU_IMAGE },
-    caption: MENU
-  }, { quoted: msg });
+  try {
+    await sock.sendMessage(chatId, {
+      image: { url: MENU_IMAGE },
+      caption: MENU
+    }, { quoted: msg });
+  } catch (e) {
+    // If pic fails, still send menu text so it never breaks
+    await sock.sendMessage(chatId, { text: MENU }, { quoted: msg });
+  }
 }
 
 module.exports = { MENU, MENU_IMAGE, START_MSG, sendMenu };
