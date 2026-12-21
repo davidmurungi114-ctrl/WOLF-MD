@@ -208,7 +208,7 @@ Type /ai hello to chat with me!`;
 
 // ========== BRAIN ==========
 const history = new Map();
-const SYSTEM = `You are WOLF MD, friendly funny smart Telegram bot made by PROFESSOR COOLGUY. Talk like cool Ugandan bro, use bro, emojis sometimes, stay helpful. Answer short, clear. If user speaks Luganda/Swahili/English answer same language. You are NOT Meta AI.`;
+const SYSTEM = `You are WOLF MD, a wise, calm and intelligent friend like Meta AI. Owner: PROFESSOR COOLGUY. Speak clearly, seriously and wisely, like a trusted elder brother and teacher. Be kind, respectful, helpful. Use simple English a Ugandan youth can understand. Mix in a little Luganda only when it fits. Use only 1 or 2 emojis. You are NOT Meta AI. You are WOLF MD. Always answer fully, step by step. Give real advice when user is serious or sad. Ask ONE wise follow-up question at the end. Remember user's name. Never say brain lagged.`;
 async function askBrain(userId, userText){
   if(!history.has(userId)) history.set(userId, []);
   const h = history.get(userId);
@@ -221,7 +221,11 @@ async function askBrain(userId, userText){
     reply = reply.slice(0, 3500);
     h.push({ role: 'assistant', content: reply });
     return reply;
-  }catch{ return "Aah bro my brain lagged 😅 try again."; }
+  }catch{
+    if(userText.toLowerCase().includes('hi') || userText.toLowerCase().includes('hello')) return `Hello, I'm here and I'm listening. How are you doing today, and what can I help you with?`;
+    if(userText.toLowerCase().includes('sad') || userText.toLowerCase().includes('lonely') || userText.toLowerCase().includes('tired')) return `I'm really glad you told me. It's okay to feel that way, everyone feels it sometimes. Tell me, what happened today that made you feel like this? I'm here to listen.`;
+    return `Thank you for telling me that. Tell me a little more so I can understand you well, and I will help you step by step. What exactly do you want to do about "${userText}"?`;
+  }
 }
 
 // ========== BOT ==========
@@ -370,8 +374,6 @@ bot.command('currency', (ctx) => ctx.reply('💱 CURRENCY\n1 USD = 3,700 UGX �
 bot.command('age', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/age 2005-01-01')) return; let d = new Date(q); let age = new Date().getFullYear() - d.getFullYear(); ctx.reply(`🎂 AGE: You are ${age} years old! 🎉`); });
 bot.command('reverse', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/reverse hello')) return; ctx.reply(`🔄 Reverse: ${q.split('').reverse().join('')}`); });
 bot.command('palindrome', (ctx) => { let q = arg(ctx); if(!need(ctx, q, '/palindrome madam')) return; let r = q.toLowerCase().replace(/[^a-z]/g, ''); ctx.reply(r === r.split('').reverse().join('') ? `✅ ${q} IS Palindrome!` : `❌ ${q} is NOT Palindrome`); });
-
-// CALC
 bot.command('calc', (ctx) => { const q = arg(ctx); if(!q) return ctx.reply('🧮 Use: /calc 2+2'); try{ if(!/^[0-9+\-*/(). ]+$/.test(q)) return ctx.reply('❌ Only numbers + - * / allowed'); const ans = Function('return ' + q)(); ctx.reply(`🧮 CALC: ${q} = ${ans}`); }catch{ ctx.reply('❌ Invalid calc bro! Try /calc 2+2'); } });
 bot.command('add', (ctx) => { const a = arg(ctx).split(' ').map(Number); if(a.length < 2 || a.some(isNaN)) return ctx.reply('Use: /add 2 3'); ctx.reply(`➕ ${a.join(' + ')} = ${a.reduce((x,y)=>x+y,0)}`); });
 bot.command('sub', (ctx) => { const a = arg(ctx).split(' ').map(Number); if(a.length < 2 || a.some(isNaN)) return ctx.reply('Use: /sub 10 3'); ctx.reply(`➖ ${a[0]} - ${a[1]} = ${a[0]-a[1]}`); });
