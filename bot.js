@@ -1,3 +1,9 @@
+// Keep Render alive
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('WOLF is alive'));
+app.listen(process.env.PORT || 3000, () => console.log('Web server on'));
+
 // WOLF MD v38 - ALL IN ONE - FIXED - NO MISSING FILES
 const { Telegraf } = require('telegraf');
 const axios = require('axios');
